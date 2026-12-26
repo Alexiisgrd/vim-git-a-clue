@@ -1,0 +1,123 @@
+*gitaclue.txt*  The Git status of the files, in the file explorer.
+
+Author:  Alexiisgrd
+License: MIT (see the LICENSE file)
+Requires: Vim 8.0 or later with |+signs|, |+job| and |+timers|, and git 2.15
+
+==============================================================================
+CONTENTS                                                   *gitaclue-contents*
+
+  1. Introduction ............................ |gitaclue-intro|
+  2. Usage ................................... |gitaclue-usage|
+  3. Options ................................. |gitaclue-options|
+  4. Other plugins ........................... |gitaclue-functions|
+  5. Colors .................................. |gitaclue-colors|
+  6. Limits .................................. |gitaclue-limits|
+
+==============================================================================
+1. INTRODUCTION                                               *gitaclue-intro*
+
+The plugin shows next to each file of the explorer what Git says of it:
+
+    M    modified: it has changes that are not staged
+    +    staged: its changes go in the next commit
+    ?    untracked: Git does not know it
+    !    conflict: to be solved
+
+A file can have two marks: "+ M" has changes that are staged, and others that
+are not. A folder has the marks of what is in it.
+
+It works in two explorers, with nothing to set:
+- vim-tree-mendous: the marks are after the names;
+- netrw, the explorer that comes with Vim (|:Explore|): they are in the
+  margin.
+
+When the explorer shows several repositories, such as the folder of your
+plugins, each one has its own status.
+
+Git runs in the background: Vim does not wait for it. The plugin only reads
+the repositories.
+
+==============================================================================
+2. USAGE                                                      *gitaclue-usage*
+
+                                                                   *:GitAClue*
+:GitAClue               Hide the marks, or show them again.
+
+                                                            *<Plug>(gitaclue)*
+<Plug>(gitaclue)        Normal mode mapping that runs |:GitAClue|.
+
+The marks are updated when you write a file, when you open a folder, when you
+come back to Vim, and when you rest a while (|CursorHold|), not more than
+every 5 seconds.
+
+==============================================================================
+3. OPTIONS                                                  *gitaclue-options*
+
+Set them in your vimrc, or in the menu of vim-tuner (:Tuner) if you have it.
+                                                          *gitaclue#refresh()*
+After a change by hand, call gitaclue#refresh().
+
+                                                          *g:gitaclue_enabled*
+g:gitaclue_enabled      Show the marks. Default: 1
+
+                                                          *g:gitaclue_folders*
+g:gitaclue_folders      Show on a folder the marks of what is in it.
+                        Default: 1
+
+                                                         *g:gitaclue_modified*
+                                                           *g:gitaclue_staged*
+                                                        *g:gitaclue_untracked*
+                                                         *g:gitaclue_conflict*
+g:gitaclue_modified     The marks. '' for none. Default: 'M', '+', '?', '!'
+g:gitaclue_staged       In netrw, only their first character shows, in ASCII
+g:gitaclue_untracked    and not | " \
+g:gitaclue_conflict     In a very large repository, '' for the untracked files
+                        makes Git faster.
+
+                                                            *g:gitaclue_netrw*
+g:gitaclue_netrw        Show the marks in netrw too. Default: 1
+
+==============================================================================
+4. OTHER PLUGINS                                          *gitaclue-functions*
+
+                                                           *gitaclue#status()*
+gitaclue#status({path})
+                        The marks of a file or a folder, such as "+M", ''
+                        for none. The first time in a folder, it gives '' and
+                        asks Git: wait for the event below.
+
+                                                             *GitAClueChanged*
+The User event GitAClueChanged comes when the status of something changed: >
+
+    autocmd User GitAClueChanged call MyExplorerRedraw()
+<
+Another explorer can use both to show the marks. Test
+get(g:, 'loaded_gitaclue', 0) first.
+
+==============================================================================
+5. COLORS                                                    *gitaclue-colors*
+
+The groups follow the color scheme:
+
+    GitAClueConflict        Error
+    GitAClueStaged          String
+    GitAClueModified        |hl-WarningMsg|
+    GitAClueUntracked       Comment
+
+To choose another one: >
+
+    highlight link GitAClueUntracked Special
+<
+==============================================================================
+6. LIMITS                                                    *gitaclue-limits*
+
+- A deleted file is not in the explorer: its folder has the mark.
+- In netrw, the wide style (|g:netrw_liststyle| 2) has no marks: it puts
+  several files on a line.
+- After a "git add" or a "git commit" in another terminal, the marks change
+  when you come back to Vim, if the terminal tells it, or a few seconds after
+  your next move.
+- Ignored files have no mark.
+
+ vim:tw=78:ts=8:ft=help:norl:
