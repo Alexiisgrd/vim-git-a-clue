@@ -1,33 +1,33 @@
 # vim-git-a-clue
 
-[English](README.md) | Francais
+[English](README.md) | Français
 
-**L'etat Git de vos fichiers, dans l'explorateur de fichiers.** Pour tous les
+**L'état Git de vos fichiers, dans l'explorateur de fichiers.** Pour tous les
 Vim depuis 8.0.
 
 ![les marques dans l'explorateur](assets/demo.gif)
 
-| Marque | Etat |
+| Marque | État |
 | --- | --- |
-| `M` | modifie, pas indexe |
-| `+` | indexe, pour le prochain commit |
+| `M` | modifié, pas indexé |
+| `+` | indexé, pour le prochain commit |
 | `?` | non suivi, nouveau pour Git |
-| `!` | conflit, a resoudre |
+| `!` | conflit, à résoudre |
 
 - **Deux explorateurs** :
   [vim-tree-mendous](https://github.com/Alexiisgrd/vim-tree-mendous), et netrw,
-  celui qui est fourni avec Vim. Rien a regler.
+  celui qui est fourni avec Vim. Rien à régler.
 - **Les dossiers aussi** : un dossier a les marques de ce qu'il contient.
-- **Plusieurs depots a la fois** : dans le dossier de vos plugins, chacun a son
-  propre etat.
-- **Jamais genant** : Git tourne en arriere-plan, Vim ne l'attend pas.
-- **Lecture seule** : rien n'est ecrit dans vos depots.
+- **Plusieurs dépôts à la fois** : dans le dossier de vos plugins, chacun a son
+  propre état.
+- **Jamais gênant** : Git tourne en arrière-plan, Vim ne l'attend pas.
+- **Lecture seule** : rien n'est écrit dans vos dépôts.
 - **Marche avec [vim-tuner](https://github.com/Alexiisgrd/vim-tuner)** pour les
-  options. Il n'est pas necessaire.
-- **ASCII simple**, dans les couleurs de votre theme.
-- Teste sur Vim 8.0.0000 et sur Vim 9.
+  options. Il n'est pas nécessaire.
+- **ASCII simple**, dans les couleurs de votre thème.
+- Testé sur Vim 8.0.0000 et sur Vim 9.
 
-## Captures d'ecran
+## Captures d'écran
 
 | Dans netrw, sans aucun autre plugin | Vim 8.0.0000 |
 | --- | --- |
@@ -39,7 +39,7 @@ Les options dans vim-tuner :
 
 ## Installation
 
-Le depot suit l'organisation habituelle des plugins : toutes les methodes
+Le dépôt suit l'organisation habituelle des plugins : toutes les méthodes
 conviennent.
 
 ### [Pathogen](https://github.com/tpope/vim-pathogen)
@@ -49,11 +49,11 @@ cd ~/.vim/bundle
 git clone https://github.com/Alexiisgrd/vim-git-a-clue.git
 ```
 
-Lancez ensuite `:Helptags` une fois pour creer les index de l'aide.
+Lancez ensuite `:Helptags` une fois pour créer les index de l'aide.
 
 ### Paquets natifs de Vim 8
 
-Aucun gestionnaire de plugins n'est necessaire (voir `:help packages`) :
+Aucun gestionnaire de plugins n'est nécessaire (voir `:help packages`) :
 
 ```sh
 mkdir -p ~/.vim/pack/plugins/start
@@ -94,12 +94,12 @@ call dein#add('Alexiisgrd/vim-git-a-clue')
 
 Puis `:call dein#install()`.
 
-### A la main
+### À la main
 
 Copiez `plugin/`, `autoload/` et `doc/` dans `~/.vim/` (ou `vimfiles\` sous
 Windows), puis lancez `:helptags ~/.vim/doc`.
 
-Git 2.15 ou plus recent doit aussi etre installe.
+Git 2.15 ou plus récent doit aussi être installé.
 
 ## Utilisation
 
@@ -111,12 +111,12 @@ avoir une touche :
 nmap <Leader>g <Plug>(gitaclue)
 ```
 
-Elles sont mises a jour quand vous ecrivez un fichier, ouvrez un dossier,
-revenez dans Vim, ou vous arretez quelques secondes.
+Elles sont mises à jour quand vous écrivez un fichier, ouvrez un dossier,
+revenez dans Vim, ou vous arrêtez quelques secondes.
 
 ## Configuration
 
-Les valeurs par defaut :
+Les valeurs par défaut :
 
 ```vim
 let g:gitaclue_enabled = 1
@@ -128,7 +128,7 @@ let g:gitaclue_conflict = '!'
 let g:gitaclue_netrw = 1         " des marques dans netrw
 ```
 
-Une marque vide, `''`, cache cet etat. Un autre explorateur peut montrer les
+Une marque vide, `''`, cache cet état. Un autre explorateur peut montrer les
 marques aussi, voir `:help gitaclue-functions@fr`. Tout le reste est dans
 `:help gitaclue@fr`.
 
