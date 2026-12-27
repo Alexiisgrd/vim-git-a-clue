@@ -1,5 +1,7 @@
 # vim-git-a-clue
 
+English | [French](README.fr.md)
+
 **The Git status of your files, in the file explorer.** For every Vim from 8.0
 on.
 

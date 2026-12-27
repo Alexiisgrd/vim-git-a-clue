@@ -1,0 +1,131 @@
+*gitaclue.txt*  L'etat Git des fichiers, dans l'explorateur de fichiers.
+
+Auteur :  Alexiisgrd
+Licence : MIT (voir le fichier LICENSE)
+Besoin :  Vim 8.0 ou plus recent avec |+signs|, |+job| et |+timers|, et git
+          2.15
+
+==============================================================================
+SOMMAIRE                                                   *gitaclue-contents*
+
+  1. Introduction ............................ |gitaclue-intro|
+  2. Utilisation ............................. |gitaclue-usage|
+  3. Options ................................. |gitaclue-options|
+  4. Autres plugins .......................... |gitaclue-functions|
+  5. Couleurs ................................ |gitaclue-colors|
+  6. Limites ................................. |gitaclue-limits|
+
+==============================================================================
+1. INTRODUCTION                                               *gitaclue-intro*
+
+Le plugin montre a cote de chaque fichier de l'explorateur ce que Git en dit :
+
+    M    modifie : il a des changements qui ne sont pas indexes
+    +    indexe : ses changements iront dans le prochain commit
+    ?    non suivi : Git ne le connait pas
+    !    conflit : a resoudre
+
+Un fichier peut avoir deux marques : "+ M" a des changements indexes, et
+d'autres qui ne le sont pas. Un dossier a les marques de ce qu'il contient.
+
+Il marche dans deux explorateurs, sans rien regler :
+- vim-tree-mendous : les marques sont apres les noms ;
+- netrw, l'explorateur fourni avec Vim (|:Explore|) : elles sont dans la
+  marge.
+
+Quand l'explorateur montre plusieurs depots, comme le dossier de vos plugins,
+chacun a son propre etat.
+
+Git tourne en arriere-plan : Vim ne l'attend pas. Le plugin ne fait que lire
+les depots.
+
+==============================================================================
+2. UTILISATION                                                *gitaclue-usage*
+
+                                                                   *:GitAClue*
+:GitAClue               Cacher les marques, ou les montrer de nouveau.
+
+                                                            *<Plug>(gitaclue)*
+<Plug>(gitaclue)        Raccourci du mode normal qui lance |:GitAClue|.
+
+Les marques sont mises a jour quand vous ecrivez un fichier, ouvrez un
+dossier, revenez dans Vim, et quand vous vous arretez un moment
+(|CursorHold|), au plus toutes les 5 secondes.
+
+==============================================================================
+3. OPTIONS                                                  *gitaclue-options*
+
+Reglez-les dans votre vimrc, ou dans le menu de vim-tuner (:Tuner) si vous
+l'avez.
+                                                          *gitaclue#refresh()*
+Apres un changement a la main, appelez gitaclue#refresh().
+
+                                                          *g:gitaclue_enabled*
+g:gitaclue_enabled      Montrer les marques. Defaut : 1
+
+                                                          *g:gitaclue_folders*
+g:gitaclue_folders      Montrer sur un dossier les marques de ce qu'il
+                        contient. Defaut : 1
+
+                                                         *g:gitaclue_modified*
+                                                           *g:gitaclue_staged*
+                                                        *g:gitaclue_untracked*
+                                                         *g:gitaclue_conflict*
+g:gitaclue_modified
+g:gitaclue_staged
+g:gitaclue_untracked
+g:gitaclue_conflict     Les marques. '' pour aucune. Defaut : 'M', '+', '?',
+                        '!'
+                        Dans netrw, seul leur premier caractere s'affiche, en
+                        ASCII et pas | " \
+                        Dans un tres grand depot, '' pour les fichiers non
+                        suivis rend Git plus rapide.
+
+                                                            *g:gitaclue_netrw*
+g:gitaclue_netrw        Montrer les marques dans netrw aussi. Defaut : 1
+
+==============================================================================
+4. AUTRES PLUGINS                                         *gitaclue-functions*
+
+                                                           *gitaclue#status()*
+gitaclue#status({path}) Les marques d'un fichier ou d'un dossier, comme "+M",
+                        '' pour aucune. La premiere fois dans un dossier, elle
+                        donne '' et interroge Git : attendez l'evenement
+                        ci-dessous.
+
+                                                             *GitAClueChanged*
+L'evenement User GitAClueChanged arrive quand l'etat de quelque chose a
+change : >
+
+    autocmd User GitAClueChanged call MyExplorerRedraw()
+<
+Un autre explorateur peut se servir des deux pour montrer les marques. Testez
+d'abord get(g:, 'loaded_gitaclue', 0).
+
+==============================================================================
+5. COULEURS                                                  *gitaclue-colors*
+
+Les groupes suivent votre theme :
+
+    GitAClueConflict        Error
+    GitAClueStaged          String
+    GitAClueModified        |hl-WarningMsg|
+    GitAClueUntracked       Comment
+
+Pour en choisir un autre : >
+
+    highlight link GitAClueUntracked Special
+<
+==============================================================================
+6. LIMITES                                                   *gitaclue-limits*
+
+- Un fichier supprime n'est pas dans l'explorateur : c'est son dossier qui a
+  la marque.
+- Dans netrw, le style large (|g:netrw_liststyle| 2) n'a pas de marques : il
+  met plusieurs fichiers sur une ligne.
+- Apres un "git add" ou un "git commit" dans un autre terminal, les marques
+  changent quand vous revenez dans Vim, si le terminal le signale, ou quelques
+  secondes apres votre prochain mouvement.
+- Les fichiers ignores n'ont pas de marque.
+
+ vim:tw=78:ts=8:ft=help:norl:

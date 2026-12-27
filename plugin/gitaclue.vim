@@ -54,21 +54,29 @@ if !exists('g:tuner_registry')
 endif
 let g:tuner_registry['vim-git-a-clue'] = {
       \ 'description': 'Git status of the files in the explorer: M, ?, + (:GitAClue).',
+      \ 'description_fr': 'Etat Git des fichiers dans l''explorateur : M, ?, + (:GitAClue).',
       \ 'options': [
       \   {'name': 'gitaclue_enabled', 'type': 'bool', 'default': 1, 'on_change': 'gitaclue#refresh',
-      \    'description': 'Show the status of the files.'},
+      \    'description': 'Show the status of the files.',
+      \    'description_fr': 'Montrer l''etat des fichiers.'},
       \   {'name': 'gitaclue_folders', 'type': 'bool', 'default': 1, 'on_change': 'gitaclue#refresh',
-      \    'description': 'Show on a folder the status of what is in it.'},
+      \    'description': 'Show on a folder the status of what is in it.',
+      \    'description_fr': 'Montrer sur un dossier l''etat de ce qu''il contient.'},
       \   {'name': 'gitaclue_modified', 'type': 'string', 'default': 'M', 'on_change': 'gitaclue#refresh',
-      \    'description': 'Mark of a file with changes that are not staged. '''': none.'},
+      \    'description': 'Mark of a file with changes that are not staged. '''': none.',
+      \    'description_fr': 'Marque d''un fichier avec des changements non indexes. '''' : aucune.'},
       \   {'name': 'gitaclue_staged', 'type': 'string', 'default': '+', 'on_change': 'gitaclue#refresh',
-      \    'description': 'Mark of a file with staged changes. '''': none.'},
+      \    'description': 'Mark of a file with staged changes. '''': none.',
+      \    'description_fr': 'Marque d''un fichier avec des changements indexes. '''' : aucune.'},
       \   {'name': 'gitaclue_untracked', 'type': 'string', 'default': '?', 'on_change': 'gitaclue#refresh',
-      \    'description': 'Mark of a file that Git does not track. '''': none.'},
+      \    'description': 'Mark of a file that Git does not track. '''': none.',
+      \    'description_fr': 'Marque d''un fichier que Git ne suit pas. '''' : aucune.'},
       \   {'name': 'gitaclue_conflict', 'type': 'string', 'default': '!', 'on_change': 'gitaclue#refresh',
-      \    'description': 'Mark of a file with conflicts. '''': none.'},
+      \    'description': 'Mark of a file with conflicts. '''': none.',
+      \    'description_fr': 'Marque d''un fichier en conflit. '''' : aucune.'},
       \   {'name': 'gitaclue_netrw', 'type': 'bool', 'default': 1, 'on_change': 'gitaclue#refresh',
-      \    'description': 'Show the marks in netrw, the explorer of Vim, too.'},
+      \    'description': 'Show the marks in netrw, the explorer of Vim, too.',
+      \    'description_fr': 'Montrer aussi les marques dans netrw, l''explorateur de Vim.'},
       \ ]}
 
 let &cpo = s:save_cpo
